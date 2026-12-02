@@ -20,4 +20,4 @@ Booking page wireframe
 
 Step 1 of the 3-step booking form (patient details), with a progress indicator so users know where they are.
 
-The follwing design was create mostly using MS.paint
+The follwing design was create using MS.paint
