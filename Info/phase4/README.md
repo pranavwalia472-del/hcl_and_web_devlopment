@@ -21,7 +21,7 @@ After the user testing, I made some personas to understand who will actually use
 - Does not know which doctor is free right now
 - The Paediatrics filter and the "Available Now" badge show her quickly
 
-# David (unwell patient)
+# David 
 - Based on the ill or anxious patients I wrote about in the report
 - Wants advice without going out while he is ill
 - Gets confused when there is too much information at once
