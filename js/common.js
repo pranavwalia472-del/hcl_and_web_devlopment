@@ -13,7 +13,6 @@ let appointments = loadAppointments();
 
 document.addEventListener('DOMContentLoaded', () => {
     initMobileNav();
-    initScrollSpy();
 });
 
 // Mobile Navigation
@@ -33,32 +32,6 @@ function initMobileNav() {
             hamburger.setAttribute('aria-expanded', 'false');
         });
     });
-}
-
-// Highlight the menu link of the section currently on screen
-function initScrollSpy() {
-    const links = [...document.querySelectorAll('.nav-links a[href^="#"]')];
-    const sections = links.map(l => document.querySelector(l.getAttribute('href'))).filter(Boolean);
-    if (sections.length === 0) return;
-
-    function update() {
-        const y = window.scrollY + 120;
-        let current = sections[0];
-        sections.forEach(s => { if (s.offsetTop <= y) current = s; });
-        // At the very bottom, the last (short) section is the current one
-        if (window.innerHeight + window.scrollY >= document.body.scrollHeight - 2) {
-            current = sections[sections.length - 1];
-        }
-        links.forEach(l => {
-            const on = l.getAttribute('href') === '#' + current.id;
-            l.classList.toggle('active', on);
-            if (on) l.setAttribute('aria-current', 'location');
-            else l.removeAttribute('aria-current');
-        });
-    }
-
-    window.addEventListener('scroll', update, { passive: true });
-    update();
 }
 
 function getInitials(name) {

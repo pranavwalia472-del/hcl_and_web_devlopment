@@ -9,6 +9,7 @@ const doctorReplies = [
 document.addEventListener('DOMContentLoaded', () => {
     renderAppointments();
     initConsultationRoom();
+    if (new URLSearchParams(location.search).has('booked')) showToast('Appointment booked!');
 });
 
 // My Appointments
@@ -16,7 +17,7 @@ function renderAppointments() {
     const list = document.getElementById('appointment-list');
 
     if (appointments.length === 0) {
-        list.innerHTML = `<p class="text-center muted">You have no appointments yet. <a href="#book">Book one now</a>.</p>`;
+        list.innerHTML = `<p class="text-center muted">You have no appointments yet. <a href="book.html">Book one now</a>.</p>`;
         return;
     }
 

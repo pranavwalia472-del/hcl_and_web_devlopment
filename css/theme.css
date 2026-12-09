@@ -2,11 +2,11 @@
    so it only overrides styling. */
 
 :root {
-    --primary: #0d9488;
-    --primary-dark: #0f766e;
+    --primary: #0f766e;
+    --primary-dark: #115e59;
     --dark: #134e4a;
     --light: #f0fdfa;
-    --text: #334155;
+    --text: #1e293b;
     --mint-border: #ccfbf1;
     --card-shadow: 0 8px 30px rgba(13, 148, 136, 0.10);
 }
@@ -52,7 +52,8 @@ h2.text-center::after,
     margin: 12px auto 0;
 }
 .wizard-container h2 { text-align: center; }
-.muted { color: #64748b; }
+.muted, .step-label, .doctor-meta, .empty-msg { color: #475569 !important; }
+::placeholder { color: #5b6470; opacity: 1; }
 
 /* ---------- Buttons ---------- */
 .btn { padding: 12px 28px; font-weight: 600; }
@@ -74,13 +75,13 @@ h2.text-center::after,
 /* ---------- Doctors ---------- */
 .search-box {
     max-width: 440px;
-    border: 1px solid #99f6e4 !important;
+    border: 1px solid #5b8a83 !important;
     border-radius: 999px;
     padding: 13px 22px;
     box-shadow: var(--card-shadow);
 }
 .filter-btn {
-    border: 1px solid #99f6e4;
+    border: 1px solid #5b8a83;
     background: #ffffff;
     color: var(--primary-dark);
     padding: 8px 22px;
@@ -93,9 +94,9 @@ h2.text-center::after,
     box-shadow: var(--card-shadow);
     padding: 34px 22px;
 }
-.doctor-card:hover { transform: translateY(-8px); box-shadow: 0 16px 40px rgba(13, 148, 136, 0.18); }
+.doctor-card:hover {  box-shadow: 0 16px 40px rgba(13, 148, 136, 0.18); }
 .avatar {
-    background: linear-gradient(135deg, #14b8a6, #0f766e);
+    background: linear-gradient(135deg, #0f766e, #134e4a);
     box-shadow: 0 0 0 6px #ccfbf1;
 }
 .badge.online { background: #ccfbf1; color: #115e59; }
@@ -113,7 +114,7 @@ label { color: var(--dark); }
 input, select, textarea {
     background: #f8fffe;
     color: var(--text);
-    border: 1px solid #99f6e4;
+    border: 1px solid #5b8a83;
     border-radius: 12px;
 }
 input:focus, select:focus, textarea:focus { border-color: var(--primary); }
@@ -121,7 +122,7 @@ input.invalid, textarea.invalid, select.invalid { border-color: #ef4444; }
 .error-msg { color: #dc2626; }
 .step { background: #ccfbf1; color: var(--primary-dark); font-weight: 600; }
 .step.active { background: var(--primary); color: #ffffff; }
-.step-label { color: #64748b; opacity: 1; }
+.step-label { opacity: 1; }
 .summary { background: var(--light); border: 1px solid var(--mint-border); border-radius: 16px; }
 
 /* ---------- Appointments ---------- */
@@ -148,14 +149,14 @@ input.invalid, textarea.invalid, select.invalid { border-color: #ef4444; }
 
 /* ---------- Contact ---------- */
 .contact-info {
-    background: linear-gradient(145deg, #0d9488, #115e59);
+    background: linear-gradient(145deg, #0f766e, #134e4a);
     color: #ffffff;
     padding: 40px 36px;
     border-radius: 28px;
     box-shadow: 0 16px 40px rgba(13, 148, 136, 0.25);
 }
 .contact-info h3, .contact-info h4 { color: #ffffff; }
-.contact-info i { color: #99f6e4; }
+.contact-info i { color: #ccfbf1; }
 .contact-form {
     background: #ffffff;
     padding: 40px 36px;
@@ -163,7 +164,7 @@ input.invalid, textarea.invalid, select.invalid { border-color: #ef4444; }
     border-radius: 28px;
     box-shadow: var(--card-shadow);
 }
-.contact-form input, .contact-form textarea { border: 1px solid #99f6e4; background: #f8fffe; }
+.contact-form input, .contact-form textarea { border: 1px solid #5b8a83; background: #f8fffe; }
 
 /* ---------- Consultation room + toast ---------- */
 .modal-box { border-radius: 24px; }
@@ -181,4 +182,124 @@ input.invalid, textarea.invalid, select.invalid { border-color: #ef4444; }
 @media (max-width: 768px) {
     h2 { font-size: 1.8rem; }
     .contact-info, .contact-form { padding: 28px 22px; }
+}
+
+.nav-links { align-items: center; }
+.nav-container { max-width: 1440px; }
+.nav-links li a { margin-left: 0; padding-inline: .65rem; white-space: nowrap; }
+.display-settings { display: flex; align-items: center; justify-content: center; gap: .35rem; }
+.display-settings button {
+    min-height: 44px;
+    min-width: 44px;
+    padding: .25rem .65rem;
+    border: 1px solid #53857b;
+    border-radius: .5rem;
+    background: white;
+    color: #16453e;
+    font: inherit;
+    font-size: .9rem;
+    cursor: pointer;
+}
+.display-settings button[aria-pressed="true"] {
+    background: #16453e;
+    color: white;
+    text-decoration: underline;
+}
+html.zoomed #page-content, html.zoomed .modal, html.zoomed .toast { zoom: 1.2; }
+html.zoomed #page-content, html.zoomed .modal { overflow-wrap: anywhere; }
+html.zoomed .steps-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); }
+html.zoomed .card-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); }
+html.zoomed .hero-stats, html.zoomed .btn-group, html.zoomed .appointment-actions { flex-wrap: wrap; }
+html.zoomed .contact-grid > *, html.zoomed .mode-group, html.zoomed .chat-form input { min-width: 0; }
+html.zoomed .modal-box { max-height: 100%; }
+/* ---------- High-contrast dark mode (Contrast button) ----------
+   Page #0b1016, cards #151c25, raised #1d2733. Every text colour is at least 7:1 (WCAG AAA). */
+html[data-contrast="high"] {
+    color-scheme: dark;
+    --primary: #5eead4;
+    --primary-dark: #99f6e4;
+    --dark: #eef3f8;
+    --light: #1d2733;
+    --text: #eef3f8;
+    --mint-border: #7d8da3;
+    --card-shadow: 0 0 0 1px #7d8da3;
+    --hc-bg: #0b1016;
+    --hc-card: #151c25;
+    --hc-muted: #c5d0dc;
+    --hc-on-accent: #042f2a;
+}
+html[data-contrast="high"] body { background: var(--hc-bg); color: var(--text); }
+
+/* Surfaces */
+html[data-contrast="high"] :is(.navbar, .nav-links) { background: var(--hc-bg); border-color: var(--mint-border); }
+html[data-contrast="high"] .section-tint { background: var(--hc-bg); }
+/* Solid hero (no photo) so its white text stays above 7:1 */
+html[data-contrast="high"] .hero { background: linear-gradient(135deg, #0b1016, #10302c); animation: none; }
+html[data-contrast="high"] .section:not(.section-tint) { background: var(--hc-bg); }
+html[data-contrast="high"] :is(.doctor-card, .wizard-container, .appointment-card, .accordion-item,
+    .contact-form, .modal-box, .step-card) {
+    background: var(--hc-card);
+    border: 1px solid var(--mint-border);
+    box-shadow: none;
+}
+html[data-contrast="high"] .appointment-card { border-left: 5px solid var(--primary); }
+html[data-contrast="high"] .contact-info { background: var(--light); border: 1px solid var(--mint-border); box-shadow: none; }
+html[data-contrast="high"] .contact-info i { color: var(--primary); }
+html[data-contrast="high"] .footer { background: var(--hc-card); color: var(--hc-muted); border-top: 1px solid var(--mint-border); }
+html[data-contrast="high"] .video-area { background: var(--light); }
+
+/* Text */
+html[data-contrast="high"] :is(.muted, .step-label, .doctor-meta, .empty-msg, .appointment-card p) { color: var(--hc-muted) !important; }
+html[data-contrast="high"] .error-msg { color: #ff9b9b; }
+html[data-contrast="high"] a:not(.btn):not(.logo) { color: var(--primary); }
+html[data-contrast="high"] .nav-links li a { color: var(--text); }
+
+/* Form fields */
+html[data-contrast="high"] :is(input, select, textarea),
+html[data-contrast="high"] .search-box {
+    background: var(--light) !important;
+    color: var(--text) !important;
+    border: 1px solid var(--mint-border) !important;
+}
+html[data-contrast="high"] ::placeholder { color: var(--hc-muted); }
+html[data-contrast="high"] :is(input, select, textarea).invalid { border: 2px solid #ff9b9b !important; }
+
+/* Anything filled with the accent gets dark text */
+html[data-contrast="high"] :is(.btn-primary, .nav-links li a.active, .filter-btn.active, .step.active, .msg.patient, .toast) {
+    background: var(--primary);
+    color: var(--hc-on-accent);
+    box-shadow: none;
+}
+html[data-contrast="high"] :is(.btn-primary, .filter-btn, .nav-links li a):hover { background: var(--primary-dark); color: var(--hc-on-accent); }
+html[data-contrast="high"] :is(.btn-secondary, .btn-outline, .filter-btn) { background: transparent; border: 2px solid var(--primary); color: var(--primary); }
+html[data-contrast="high"] .hero .btn-secondary { border-color: #ffffff; color: #ffffff; }
+html[data-contrast="high"] .step { background: var(--light); color: var(--text); border: 1px solid var(--mint-border); }
+html[data-contrast="high"] .msg.doctor { background: var(--light); color: var(--text); border: 1px solid var(--mint-border); }
+html[data-contrast="high"] .toast.error { background: #ff9b9b; color: #3b0000; }
+html[data-contrast="high"] .display-settings button { background: var(--light); color: var(--text); border-color: var(--mint-border); }
+html[data-contrast="high"] .display-settings button[aria-pressed="true"] { background: var(--primary); color: var(--hc-on-accent); }
+
+/* Bright yellow focus ring, visible on every surface */
+html[data-contrast="high"] :focus-visible { outline: 3px solid #ffd23f; outline-offset: 3px; }
+.display-settings button:focus-visible { outline: 3px dashed currentColor; outline-offset: 3px; }
+html[data-contrast="high"] .hero::before,
+html[data-contrast="high"] .hero::after { display: none; }
+.hero-content { max-width: 100%; }
+@media (max-width: 1200px) {
+    .hamburger { display: block; }
+    .nav-links {
+        display: none;
+        flex-direction: column;
+        position: absolute;
+        inset: 100% 0 auto;
+        padding: .5rem;
+        background: white;
+        max-height: 75vh;
+        overflow-y: auto;
+        align-items: stretch;
+        text-align: center;
+    }
+    .nav-links.active { display: flex; }
+    .nav-links li a { display: block; padding: .5rem; }
+    .display-settings { margin: .25rem 0; flex-wrap: wrap; }
 }

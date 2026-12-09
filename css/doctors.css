@@ -37,7 +37,7 @@
     box-shadow: 0 10px 20px rgba(0,0,0,0.05);
     transition: var(--transition);
 }
-.doctor-card:hover { transform: translateY(-10px); }
+.doctor-card:hover {  }
 
 .avatar {
     width: 90px;

@@ -19,6 +19,10 @@ function initBookingWizard() {
         `<option value="${d.id}">${d.name} (${d.specialty}) - ${d.fee}</option>`
     ).join('');
 
+    // "Book Consultation" on the Doctors page links here as book.html?doctor=ID
+    const preselected = new URLSearchParams(location.search).get('doctor');
+    if (preselected) selectDoctor(preselected);
+
     // Don't allow past dates
     const now = new Date();
     const today = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
@@ -103,18 +107,12 @@ function initBookingWizard() {
             mode: data.mode,
         });
         saveAppointments();
-        renderAppointments();
 
-        // Start a fresh booking and take the patient to their appointments
-        form.reset();
-        dateInput.value = today;
-        goTo(0);
-        document.getElementById('appointments').scrollIntoView();
-        showToast('Appointment booked! See it in My Appointments.');
+        // Take the patient to their appointments (that page shows the toast)
+        location.href = 'appointments.html?booked=1';
     });
 }
 
-// Called by "Book Consultation" on a doctor card
 function selectDoctor(id) {
     const doctorSelect = document.getElementById('doctor-select');
     if (doctorData.some(d => d.id == id)) {

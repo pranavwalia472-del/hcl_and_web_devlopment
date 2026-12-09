@@ -31,7 +31,7 @@ The site is a single page, `html/index.html`, with one section per feature. Each
 
 | Section | CSS | JS |
 |---|---|---|
-| Home (hero) + How It Works | `css/home.css` | `js/home.js` |
+| Home (hero) + How It Works | `css/home.css` | - |
 | Doctors | `css/doctors.css` | `js/doctors.js` |
 | Book | `css/book.css` | `js/book.js` |
 | My Appointments + Consultation Room | `css/appointments.css` | `js/appointments.js` |
