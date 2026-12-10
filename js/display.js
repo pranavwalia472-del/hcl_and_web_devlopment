@@ -1,3 +1,6 @@
+// A± and Contrast buttons on every page.
+// Why JavaScript: the choice is saved in localStorage so it stays on every page
+// and after a reload, and aria-pressed tells screen readers the current state.
 (() => {
     const root = document.documentElement;
     const zoomButton = document.getElementById('zoom-toggle');

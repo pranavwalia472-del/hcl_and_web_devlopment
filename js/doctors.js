@@ -1,4 +1,6 @@
-// Doctors section: list with filter + search
+// Doctors page: list with filter + search.
+// Why JavaScript: live filtering and search let patients narrow six doctors
+// without reloading, and the filter buttons must update aria-pressed.
 document.addEventListener('DOMContentLoaded', initDoctors);
 
 // Render Doctors with filter + search

@@ -1,3 +1,6 @@
+// Contact page.
+// Why JavaScript: there is no server to send to, so the form is checked and
+// confirmed with a toast message in the browser.
 document.addEventListener('DOMContentLoaded', initContactForm);
 
 // Contact Form

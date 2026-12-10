@@ -17,13 +17,10 @@
     text-align: left;
     color: var(--dark);
 }
+.accordion-header { list-style: none; }
+.accordion-header::-webkit-details-marker { display: none; }
 .accordion-header i { transition: var(--transition); }
-.accordion-header[aria-expanded="true"] i { transform: rotate(180deg); }
+.accordion-item[open] > .accordion-header i { transform: rotate(180deg); }
 
-.accordion-content {
-    max-height: 0;
-    overflow: hidden;
-    transition: max-height 0.3s ease;
-    padding: 0 20px;
-}
+.accordion-content { padding: 0 20px; }
 .accordion-content p { padding-bottom: 20px; }

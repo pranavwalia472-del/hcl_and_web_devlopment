@@ -1,4 +1,8 @@
-// --- Shared by every section of the page ---
+// Shared by every page.
+// Why JavaScript: there is no back end, so the doctor list lives here and bookings
+// are saved in localStorage. The menu button must also update aria-expanded,
+// which HTML and CSS cannot do on their own.
+
 // Data Mockups
 const doctorData = [
     { id: 1, name: "Dr. Emma Clarke", specialty: "General", experience: 10, rating: 4.8, fee: "£30", online: true },
@@ -25,7 +29,7 @@ function initMobileNav() {
         hamburger.setAttribute('aria-expanded', open);
     });
 
-    // Close the mobile menu after jumping to a section
+    // Close the mobile menu after a link is used (matters for the How It Works anchor)
     navLinks.querySelectorAll('a').forEach(link => {
         link.addEventListener('click', () => {
             navLinks.classList.remove('active');

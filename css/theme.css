@@ -144,7 +144,7 @@ input.invalid, textarea.invalid, select.invalid { border-color: #ef4444; }
     box-shadow: var(--card-shadow);
     overflow: hidden;
 }
-.accordion-header[aria-expanded="true"] { color: var(--primary-dark); background: var(--light); }
+.accordion-item[open] > .accordion-header { color: var(--primary-dark); background: var(--light); }
 .accordion-header i { color: var(--primary); }
 
 /* ---------- Contact ---------- */

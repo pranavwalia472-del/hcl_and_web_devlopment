@@ -35,7 +35,7 @@ The site is a single page, `html/index.html`, with one section per feature. Each
 | Doctors | `css/doctors.css` | `js/doctors.js` |
 | Book | `css/book.css` | `js/book.js` |
 | My Appointments + Consultation Room | `css/appointments.css` | `js/appointments.js` |
-| FAQ | `css/faq.css` | `js/faq.js` |
+| FAQ | `css/faq.css` | - (native `<details>`) |
 | Contact | `css/contact.css` | `js/contact.js` |
 | Shared (nav, buttons, forms, footer, toast) | `css/base.css`, `css/theme.css` | `js/common.js` |
 

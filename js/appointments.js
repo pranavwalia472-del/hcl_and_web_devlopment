@@ -1,4 +1,7 @@
-// My Appointments section: list + simulated consultation room
+// My Appointments page: saved bookings + simulated consultation room.
+// Why JavaScript: bookings come from localStorage (no back end), so the list must
+// be built in the browser. The consultation room needs focus handling and the
+// Escape key to meet WCAG keyboard rules.
 const doctorReplies = [
     "Thank you. How long have you had these symptoms?",
     "I see. Are you taking any medicines at the moment?",

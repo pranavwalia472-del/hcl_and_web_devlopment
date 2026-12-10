@@ -1,4 +1,8 @@
-// Book section: 3-step booking wizard
+// Book page: 3-step booking wizard.
+// Why JavaScript: each step is checked before the next one opens (error
+// prevention), focus moves to the first wrong field, and the Confirm step builds
+// a summary so patients do not have to remember what they typed. Native form
+// validation only runs on submit, so it cannot check one step at a time.
 document.addEventListener('DOMContentLoaded', initBookingWizard);
 
 // Booking Wizard
