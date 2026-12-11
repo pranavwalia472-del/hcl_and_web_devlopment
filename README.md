@@ -1,6 +1,6 @@
-# MediConnect – Telemedicine Platform (Prototype)
+# MediConnect – Community Wellbeing Hub (Prototype)
 
-A web-based prototype that lets patients consult doctors online without visiting a hospital or clinic.
+A web-based prototype for a local Community Wellbeing Hub. Residents can find wellbeing services, register for free community events, read community news and see a doctor online.
 
 Built with **HTML5, CSS3 and plain JavaScript**. No installation or server is needed.
 
@@ -16,28 +16,30 @@ To check the mobile layout, resize the browser window or open Developer Tools (F
 
 | Feature | What to try |
 |---|---|
-| **Navigation** | The whole site is one page. Use the top menu links to jump to each section; the current section is highlighted. On small screens, tap the ☰ button. |
-| **How It Works** | Read the four steps from booking to prescription. |
-| **Doctors** | Filter by specialty, or search by name. Click **Book Consultation** on a card to select that doctor in the booking form and jump to it. |
-| **Book** | Go through the 3-step form: patient details → doctor, date, time and type (video/audio/chat) → confirm. Leave a field empty to see the error messages. After booking, the page scrolls to My Appointments. |
+| **Navigation** | The site has seven pages: Home, Services, Doctors, Booking, My Appointments, Events and Help & Contact. The menu highlights the page you are on. On small screens, tap the ☰ button. |
+| **Home** | Read what the hub offers, the four steps for an online consultation, community news and success stories. |
+| **Services** | Service directory: Mental Health Support, Physical Activity, Family Support and Online Doctor Consultations. |
+| **Doctors** | Filter by specialty, or search by name. Click **Book Consultation** on a card to open the booking form with that doctor selected. |
+| **Booking** | Go through the 3-step form: patient details → doctor, date, time and type (video/audio/chat) → confirm. Leave a field empty to see the error messages. After booking, you go to My Appointments. |
 | **My Appointments** | Booked appointments appear here and are still there after a page refresh. Click **Cancel** to remove one. |
 | **Consultation Room** | Click **Join** on an appointment. The call connects (simulated), and you can chat with the doctor. Close it with **End Consultation**, ✕ or the Esc key. |
-| **FAQ** | Click a question to open the answer. |
-| **Contact** | Send a message. Empty fields are highlighted. |
+| **Events** | See upcoming free community events. Click **Register** on an event to fill in the registration form below; leave a field empty or type a bad email to see the errors. |
+| **Help & Contact** | Send a message (empty fields are highlighted), then open a question in the FAQ below the form. |
 
 ## Files
 
-The site is a single page, `html/index.html`, with one section per feature. Each section has its own CSS and JS file. `base.css`, `theme.css` and `common.js` are shared.
+Each page is its own HTML file in `html/` with its own CSS and JS. `base.css`, `theme.css` and `common.js` are shared.
 
-| Section | CSS | JS |
-|---|---|---|
-| Home (hero) + How It Works | `css/home.css` | - |
-| Doctors | `css/doctors.css` | `js/doctors.js` |
-| Book | `css/book.css` | `js/book.js` |
-| My Appointments + Consultation Room | `css/appointments.css` | `js/appointments.js` |
-| FAQ | `css/faq.css` | - (native `<details>`) |
-| Contact | `css/contact.css` | `js/contact.js` |
-| Shared (nav, buttons, forms, footer, toast) | `css/base.css`, `css/theme.css` | `js/common.js` |
+| Page | HTML | CSS | JS |
+|---|---|---|---|
+| Home (hero, How It Works, news & stories) | `index.html` | `css/home.css` | - |
+| Services | `services.html` | `css/home.css` | - |
+| Doctors | `doctors.html` | `css/doctors.css` | `js/doctors.js` |
+| Booking | `book.html` | `css/book.css` | `js/book.js` |
+| My Appointments + Consultation Room | `appointments.html` | `css/appointments.css` | `js/appointments.js` |
+| Events + registration | `events.html` | `css/home.css`, `css/contact.css` | `js/events.js` |
+| Help & Contact + FAQ | `contact.html` | `css/contact.css`, `css/faq.css` | `js/contact.js` (FAQ uses native `<details>`) |
+| Shared (nav, buttons, forms, footer, toast) | all pages | `css/base.css`, `css/theme.css` | `js/common.js` |
 
 ## Accessibility features
 

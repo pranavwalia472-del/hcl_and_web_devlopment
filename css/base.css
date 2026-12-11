@@ -37,7 +37,7 @@ h2 { font-size: 2rem; margin-bottom: 20px; color: var(--dark); }
 .section { padding: 80px 0; }
 /* Inner pages: clear the fixed navbar and keep the footer at the bottom */
 .page-main { padding-top: 66px; }
-.page-main > .section { min-height: calc(100vh - 66px); }
+.page-main > .section:only-of-type { min-height: calc(100vh - 66px); }
 .bg-light { background-color: var(--light); }
 .bg-dark { background-color: var(--dark); }
 .text-light { color: var(--white); }

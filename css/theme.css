@@ -164,7 +164,7 @@ input.invalid, textarea.invalid, select.invalid { border-color: #ef4444; }
     border-radius: 28px;
     box-shadow: var(--card-shadow);
 }
-.contact-form input, .contact-form textarea { border: 1px solid #5b8a83; background: #f8fffe; }
+.contact-form input, .contact-form select, .contact-form textarea { border: 1px solid #5b8a83; background: #f8fffe; }
 
 /* ---------- Consultation room + toast ---------- */
 .modal-box { border-radius: 24px; }
