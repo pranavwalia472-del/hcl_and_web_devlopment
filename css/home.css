@@ -4,8 +4,7 @@
     overflow: hidden;
     isolation: isolate;
     min-height: 100vh;
-    /* Layer 1: oversized colour overlay that slides to shift the tint.
-       Layer 2: photo. Layer 3: fallback colour. */
+    /* Layer 1: colour overlay. Layer 2: photo. Layer 3: fallback colour. */
     background:
         linear-gradient(120deg,
             rgba(18,38,58,0.9),
@@ -15,7 +14,6 @@
             rgba(18,38,58,0.9)) 0% 50% / 400% 400%,
         url('https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=1600') center/cover,
         var(--dark);
-    animation: heroTint 20s ease-in-out infinite;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -24,7 +22,7 @@
     padding: 120px 20px 60px;
 }
 
-/* Soft drifting glows behind the text */
+/* Soft glows behind the text */
 .hero::before,
 .hero::after {
     content: "";
@@ -41,34 +39,14 @@
     background: radial-gradient(circle, #7ff0dd, transparent 65%);
     top: -15vmax;
     left: -10vmax;
-    animation: heroGlowA 18s ease-in-out infinite alternate;
 }
 .hero::after {
     background: radial-gradient(circle, #63b3ed, transparent 65%);
     bottom: -20vmax;
     right: -10vmax;
-    animation: heroGlowB 22s ease-in-out infinite alternate;
-}
-
-@keyframes heroTint {
-    0%   { background-position: 0% 50%, center, center; }
-    50%  { background-position: 100% 50%, center, center; }
-    100% { background-position: 0% 50%, center, center; }
-}
-@keyframes heroGlowA {
-    from { transform: translate(0, 0) scale(1); }
-    to   { transform: translate(25vw, 20vh) scale(1.2); }
-}
-@keyframes heroGlowB {
-    from { transform: translate(0, 0) scale(1.1); }
-    to   { transform: translate(-25vw, -15vh) scale(0.9); }
 }
 
 .hero-content { position: relative; z-index: 1; }
-
-@media (prefers-reduced-motion: reduce) {
-    .hero, .hero::before, .hero::after { animation: none; }
-    }
 
 .hero h1 { font-size: 3.5rem; line-height: 1.2; margin-bottom: 20px; }
 .hero h1 span { color: #7ff0dd; }
